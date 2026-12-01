@@ -227,19 +227,35 @@
     revealCandidates.forEach((element) => element.classList.add('is-visible'));
   }
 
-  const demoForm = document.querySelector('[data-demo-form]');
-  if (demoForm) {
-    const status = demoForm.querySelector('[data-form-status]');
-    demoForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!demoForm.checkValidity()) {
-        demoForm.reportValidity();
+  const enquiryForm = document.querySelector('[data-enquiry-form]');
+  if (enquiryForm) {
+    const status = enquiryForm.querySelector('[data-form-status]');
+    const endpoint = enquiryForm.dataset.endpoint?.trim();
+    const isConfigured = endpoint &&
+      endpoint.startsWith('https://script.google.com/macros/s/') &&
+      endpoint.endsWith('/exec');
+    if (status && isConfigured) {
+      status.textContent = 'The clinic will contact you to confirm availability. A confirmation page will open after submission.';
+    }
+
+    enquiryForm.addEventListener('submit', (event) => {
+      if (!enquiryForm.checkValidity()) {
+        event.preventDefault();
+        enquiryForm.reportValidity();
         if (status) status.textContent = 'Please complete the required fields.';
         return;
       }
-      if (status) {
-        status.textContent = 'Demo only: connect a Google Apps Script or WordPress form integration before launch.';
+
+      if (!isConfigured) {
+        event.preventDefault();
+        if (status) {
+          status.textContent = 'Online enquiries are not connected yet. Please call or WhatsApp the clinic.';
+        }
+        return;
       }
+
+      enquiryForm.action = endpoint;
+      if (status) status.textContent = 'Submitting your enquiry. A Google confirmation page will open in a new tab.';
     });
   }
 

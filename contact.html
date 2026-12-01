@@ -201,11 +201,10 @@
           <div class="form-heading">
             <p class="eyebrow-label">APPOINTMENT ENQUIRY</p>
             <h2>Tell us how we can help</h2>
-            <p>This is a static demonstration form, intentionally prepared for later Elementor conversion.</p>
+            <p>Send an appointment request. The clinic will contact you to confirm availability.</p>
           </div><!-- /EL:WIDGET:Heading -->
           <!-- EL:WIDGET:Text Editor | Static HTML form exception -->
-          <!-- Production note: connect this form to a Google Apps Script Web App or a WordPress form plugin that supports Google Sheets. No live endpoint is included in this prototype. -->
-          <form class="clinic-enquiry-form" data-demo-form novalidate>
+          <form class="clinic-enquiry-form" data-enquiry-form data-endpoint="" method="post" target="_blank" novalidate>
             <div class="form-field"><label for="contact-name">Full name</label><input id="contact-name" name="name"
                 type="text" autocomplete="name" required></div>
             <div class="form-field-row">
@@ -231,12 +230,17 @@
                   name="date" type="date"></div>
             </div>
             <div class="form-field"><label for="contact-message">Message</label><textarea id="contact-message"
-                name="message" rows="5" placeholder="Share your concern or preferred appointment time."></textarea>
+                name="message" rows="5"
+                placeholder="Optional appointment note only. Please do not include symptoms, diagnoses, or medical history."></textarea>
             </div>
-            <label class="form-consent"><input type="checkbox" required><span>I understand this demo form does not send
-                data until a Google Sheets or WordPress integration is connected.</span></label>
+            <div hidden aria-hidden="true"><label for="contact-website">Leave this field empty</label><input
+                id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <label class="form-consent"><input type="checkbox" name="consent" value="yes" required><span>I consent to
+                the clinic storing these details in Google Sheets to respond to my appointment request. I will not
+                include sensitive medical information.</span></label>
             <button class="button-primary form-submit-button" type="submit">Send Enquiry</button>
-            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+            <p class="form-status" role="status" aria-live="polite" data-form-status>This form is not connected yet.
+              Please call or WhatsApp the clinic to send an enquiry.</p>
           </form>
           <!-- /EL:WIDGET:Text Editor -->
           <!-- EL:WIDGET:Button --><a class="button-secondary full-width-button"
